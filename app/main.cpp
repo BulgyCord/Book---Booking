@@ -5,19 +5,7 @@
 #include <unordered_set>
 #include <algorithm>
 #include "Autor.h"
-
-
-class Editura {
-  std::string nume;
-  std::string oras;
-public:
-  Editura(std::string nume_, std::string oras_) : nume(std::move(nume_)), oras(std::move(oras_)) {}
-  const std::string& getNume() const { return nume; }
-  friend std::ostream& operator<<(std::ostream& os, const Editura& e) {
-    os << "Editura{" << e.nume << ", " << e.oras << "}";
-    return os;
-  }
-};
+#include "Editura.h"
 
 
 
@@ -120,7 +108,7 @@ public:
   int getId() const { return id; }
 
   //functii
-  //cititorul poate nu poate avea mai mult de 5 carti imprumutate activ 
+  //cititorul nu poate avea mai mult de 5 carti imprumutate activ 
   bool poateImprumuta() const 
   { 
     int total = 0;
