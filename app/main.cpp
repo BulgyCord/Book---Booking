@@ -4,25 +4,8 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <algorithm>
+#include "Autor.h"
 
-class Autor {
-  std::string nume;
-  int anNastere;
-public:
-/// constructor; move - mutam datele in loc sa le copiem
-  Autor(std::string nume_, int anNastere_) : nume(std::move(nume_)), anNastere(anNastere_) {}
-
-  //getter
-  const std::string& getNume() const { return nume; }
-
-  //supraincarcare << - se face doar cu friend
-  friend std::ostream& operator<<(std::ostream& os, const Autor& a) 
-  {
-    //exemplific ce face << pentru autor
-    os << "Autor{" << a.getNume() << ", n. " << a.anNastere << "}";
-    return os;
-  }
-};
 
 class Editura {
   std::string nume;
@@ -137,7 +120,7 @@ public:
   int getId() const { return id; }
 
   //functii
-  //cititorul poate nu poate avea mai mult de 5 carti imprumutate activ
+  //cititorul poate nu poate avea mai mult de 5 carti imprumutate activ 
   bool poateImprumuta() const 
   { 
     int total = 0;
