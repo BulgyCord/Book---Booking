@@ -2,6 +2,7 @@
 #include <fstream>
 #include <nlohmann/json.hpp>
 #include <stdexcept>
+#include <algorithm>
 
 
 //Functie ajutatoare pentru citirea listei de date dintr-un fisier JSON
@@ -115,6 +116,7 @@ std::vector<Cititor> CitesteCititori(const std::string& caleFisier)
         // Creeaza un obiect Cititor si il adauga in vector
         int id = cititorJson["id"];
         std::string nume = cititorJson["nume"];
+        // Verifica daca limita este specificata si este de tipul corect
         if(cititorJson.contains("limita")) 
         {
             if (!cititorJson["limita"].is_number_integer()) 
@@ -130,4 +132,61 @@ std::vector<Cititor> CitesteCititori(const std::string& caleFisier)
         }
     }
     return cititori;
+}
+
+std::vector<Carte> CitesteCarti(
+    const std::string& caleFisier,
+    const std::vector<Autor>& autori,
+    const std::vector<Editura>& edituri
+) 
+{
+    std::vector<Carte> carti;
+
+    nlohmann::json date = CitesteListaJSON(caleFisier);
+
+    for (const auto& carteJson : date) 
+    {
+        if (!carteJson.contains("titlu") || !carteJson.contains("isbn") ||
+            !carteJson.contains("autor") || !carteJson.contains("editura") ||
+            !carteJson.contains("anPublicare") || !carteJson.contains("gen") ||
+            !carteJson.contains("exemplareTotal")) 
+        {
+            throw std::runtime_error("Format JSON invalid: lipsesc campuri pentru carte");
+        }
+
+        if (!carteJson["titlu"].is_string() || !carteJson["isbn"].is_string() ||
+            !carteJson["autor"].is_string() || !carteJson["editura"].is_string() ||
+            !carteJson["anPublicare"].is_number_integer() || !carteJson["gen"].is_string() ||
+            !carteJson["exemplareTotal"].is_number_integer()) 
+        {
+            throw std::runtime_error("Format JSON invalid: tipuri de date incorecte pentru carte");
+        }
+
+        std::string titlu = carteJson["titlu"];
+        std::string isbn = carteJson["isbn"];
+        std::string numeAutor = carteJson["autor"];
+        std::string numeEditura = carteJson["editura"];
+        int anPublicare = carteJson["anPublicare"];
+        std::string gen = carteJson["gen"];
+        int exemplareTotal = carteJson["exemplareTotal"];
+
+        // Cauta autorul si editura in listele existente
+        auto itAutor = std::find_if(autori.begin(), autori.end(),
+        //Cauta autorul in lista de autori dupa nume
+            [&numeAutor](const Autor& a) { return a.getNume() == numeAutor; });
+        
+        auto itEditura = std::find_if(edituri.begin(), edituri.end(),
+        //Cauta editura in lista de edituri dupa nume
+            [&numeEditura](const Editura& e) { return e.getNume() == numeEditura; });
+
+        if (itAutor == autori.end () || itEditura == edituri.end()) 
+        {
+            throw std::runtime_error("Autor sau editura nu exista pentru cartea: " + titlu);
+        }
+
+        carti.emplace_back(titlu, isbn, *itAutor, *itEditura, anPublicare, gen, exemplareTotal);
+        
+    }
+    
+    return carti;
 }

@@ -19,6 +19,7 @@ int main() {
     std::vector<Autor> autori;
     std::vector<Editura> edituri;
     std::vector<Cititor> cititori;
+    std::vector<Carte> carti;
 
     // Citirea datelor din fisierele JSON si tratarea exceptiilor
     try
@@ -26,6 +27,7 @@ int main() {
         autori = CitesteAutori("assets/autori.json");
         edituri = CitesteEdituri("assets/edituri.json");
         cititori = CitesteCititori("assets/cititori.json");
+        carti = CitesteCarti("assets/carti.json", autori, edituri);
 
         // Afisarea autorilor si editurilor citite
         for (const auto& autor : autori) 
@@ -39,6 +41,10 @@ int main() {
         for (const auto& cititor : cititori) 
         {
             std::cout << cititor << '\n';
+        }
+        for (const auto& carte : carti) 
+        {
+            std::cout << carte << '\n';
         }
     }
     // Tratarea exceptiilor aruncate de functiile de citire
@@ -66,13 +72,24 @@ int main() {
         return 1;
     }
 
+    if (carti.empty()) 
+    {
+        std::cerr << "Nu s-au gasit carti in fisierul JSON.\n";
+        return 1;
+    }
+
     Autor a1 = autori.front();
     Editura e1 = edituri.front();
     Carte c1{"Luceafarul","978-1",a1,e1,1883,"poezie",3};
     Cititor ct1 = cititori.front();
 
     Biblioteca b;
-    b.adaugaCarte(c1);
+
+    // Adauga cartile in biblioteca
+    for (const auto& carte : carti)
+        {
+            b.adaugaCarte(carte);
+        }
     // Adauga cititorii in biblioteca
     for (const auto& cititor : cititori)
     {

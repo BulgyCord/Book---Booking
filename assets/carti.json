@@ -1,0 +1,20 @@
+[
+  {
+    "titlu": "Luceafarul",
+    "isbn": "978-1",
+    "autor": "Mihai Eminescu",
+    "editura": "Junimea",
+    "anPublicare": 1883,
+    "gen": "poezie",
+    "exemplareTotal": 3
+  },
+  {
+    "titlu": "Amintiri din copilarie",
+    "isbn": "978-2",
+    "autor": "Ion Creanga",
+    "editura": "Humanitas",
+    "anPublicare": 1881,
+    "gen": "proza",
+    "exemplareTotal": 5
+  }
+]
