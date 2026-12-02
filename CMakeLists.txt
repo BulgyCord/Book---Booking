@@ -73,6 +73,7 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/internal/Detail.cpp
         src/Autor.cpp 
         src/Editura.cpp
+        src/Carte.cpp
 )
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )

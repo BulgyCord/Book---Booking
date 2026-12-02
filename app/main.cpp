@@ -6,87 +6,11 @@
 #include <algorithm>
 #include "Autor.h"
 #include "Editura.h"
+#include "Carte.h"
 
 
 
 
-class Carte {
-  std::string titlu;
-  std::string isbn; // nr de identificare
-  Autor autor;  //variabila de tipul unei clase facute deja
-  Editura editura;
-  int anPublicare;
-  std::string gen;
-  int exemplareTotal{1}; // valoare default 1
-  int exemplareImprumutate{0};
-
-public:
-/// constructor; move - mutam datele in loc sa le copiem;
-  Carte(std::string titlu_, std::string isbn_, Autor autor_, Editura editura_,
-        int anPublicare_, std::string gen_, int exemplareTotal_ = 1)
-    : titlu(std::move(titlu_)), isbn(std::move(isbn_)), autor(std::move(autor_)),
-      editura(std::move(editura_)), anPublicare(anPublicare_), gen(std::move(gen_)),
-      exemplareTotal(std::max(1, exemplareTotal_)) {}
-
-  // constructor de copiere (primeste un obiect de tip carte)
-  Carte(const Carte& other)
-    : titlu(other.titlu), isbn(other.isbn), autor(other.autor), editura(other.editura),
-      anPublicare(other.anPublicare), gen(other.gen),
-      exemplareTotal(other.exemplareTotal), exemplareImprumutate(other.exemplareImprumutate) {}
-
-  //supraincarcare = -> copiem un obiect de tip carte in obiectul curent
-  Carte& operator=(const Carte& other) 
-  {
-    if (this != &other) 
-    {
-      titlu = other.titlu;
-      isbn = other.isbn;
-      autor = other.autor;
-      editura = other.editura;
-      anPublicare = other.anPublicare;
-      gen = other.gen;
-      exemplareTotal = other.exemplareTotal;
-      exemplareImprumutate = other.exemplareImprumutate;
-    }
-    return *this;
-  }
-
-  //destructor
-  ~Carte() = default;
-
-  //gettteri
-  const std::string& getISBN() const { return isbn; }
-  const std::string& getGen() const { return gen; }
-
-  //functii
-  int disponibile() const { return exemplareTotal - exemplareImprumutate; }
-
-  bool imprumuta() 
-  { 
-    if (disponibile() <= 0) 
-      return false; 
-    exemplareImprumutate++; 
-    return true; 
-  }
-
-  bool returneaza() 
-  { 
-    if (exemplareImprumutate <= 0) 
-      return false; 
-    exemplareImprumutate--;
-    return true; 
-  }
-
-  //supraincarcare << - se face doar cu friend
-  friend std::ostream& operator<<(std::ostream& os, const Carte& c) 
-  {
-    //exemplific ce face << pentru carti
-    os << "Carte{\"" << c.titlu << "\" (" << c.isbn << ") " << c.autor << ", " << c.editura
-       << ", an=" << c.anPublicare << ", gen=" << c.getGen()
-       << ", disp=" << c.disponibile() << "/" << c.exemplareTotal << "}";
-    return os;
-  }
-};
 
 
 
