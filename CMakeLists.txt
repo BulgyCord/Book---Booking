@@ -30,6 +30,15 @@ include(cmake/RegisterTests.cmake)
 ###############################################################################
 
 # External dependencies with FetchContent
+include(FetchContent)
+
+FetchContent_Declare(
+    nlohmann_json
+    SYSTEM
+    URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+)
+
+FetchContent_MakeAvailable(nlohmann_json)
 
 # include(FetchContent)
 #
@@ -76,6 +85,7 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/Carte.cpp
         src/Cititor.cpp
         src/Biblioteca.cpp
+        src/CitireDate.cpp
 )
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )
@@ -111,6 +121,10 @@ target_include_directories(${MAIN_LIBRARY_NAME} SYSTEM PRIVATE
 # Link libraries
 
 target_link_libraries(${MAIN_EXECUTABLE_NAME} PRIVATE ${MAIN_LIBRARY_NAME})
+target_link_libraries(
+    ${MAIN_LIBRARY_NAME}
+    PRIVATE nlohmann_json::nlohmann_json
+)
 
 # target_link_directories(${MAIN_EXECUTABLE_NAME} PRIVATE ${<SomeLib>_BINARY_DIR}/lib)
 # target_link_libraries(${MAIN_EXECUTABLE_NAME} <SomeLib>)

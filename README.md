@@ -206,4 +206,10 @@ The [template repository](https://github.com/mcmarius/oop-template) itself is li
 
 ## Resurse
 
-- adăugați trimiteri **detaliate** către resursele externe care v-au ajutat sau pe care le-ați folosit
+- **nlohmann/json (`nlohmann_json`), versiunea 3.12.0**
+  - Licență: MIT.
+  - Utilizare: citirea și validarea datelor JSON în `src/CitireDate.cpp`,
+    pentru construirea obiectelor `Autor`.
+  - Documentație: https://json.nlohmann.me/
+  - Integrare CMake: https://json.nlohmann.me/integration/cmake/
+  - Licență: https://github.com/nlohmann/json/blob/v3.12.0/LICENSE.MIT

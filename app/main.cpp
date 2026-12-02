@@ -9,24 +9,31 @@
 #include "Carte.h"
 #include "Cititor.h"
 #include "Biblioteca.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
+#include "CitireDate.h"
+#include <exception>
 
 
 // ====================== MAIN ======================
 int main() {
-  Autor a1{"Mihai Eminescu",1850};
+std::vector<Autor> autori;
+  try
+{
+    autori = CitesteAutori("assets/autori.json");
+
+    for (const auto& autor : autori) {
+        std::cout << autor << '\n';
+    }
+}
+catch (const std::exception& eroare)
+{
+    std::cerr << eroare.what() << '\n';
+    return 1;
+}
+if (autori.empty()) {
+    std::cerr << "Nu s-au gasit autori in fisierul JSON.\n";
+    return 1;
+}
+  Autor a1 = autori.front();
   Editura e1{"Junimea","Iasi"};
   Carte c1{"Luceafarul","978-1",a1,e1,1883,"poezie",3};
 
