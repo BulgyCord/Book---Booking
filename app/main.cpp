@@ -7,6 +7,7 @@
 #include "Autor.h"
 #include "Editura.h"
 #include "Carte.h"
+#include "Cititor.h"
 
 
 
@@ -17,56 +18,6 @@
 
 
 
-class Cititor {
-  int id{};
-  std::string nume;
-  //stocheaza imprumuturile active (isbn = index, nr. de exemplare = valoare))
-  std::unordered_map<std::string,int> active;
-  int limita{5}; // 5 = valoare default
-  
-public:
-  //constructor
-  Cititor(int id_, std::string nume_, int limita_=5) : id(id_), nume(std::move(nume_)), limita(limita_) {}
-
-  //getter
-  int getId() const { return id; }
-
-  //functii
-  //cititorul nu poate avea mai mult de 5 carti imprumutate activ 
-  bool poateImprumuta() const 
-  { 
-    int total = 0;
-    //suma nr de exemplare imprumutate
-    for (const auto& [isbn, nr] : active) 
-    {
-      total += nr;
-    }
-    //daca totalul e mai mic decat limita poate imprumuta  
-    return total < limita;
-  }
-
-  //nr de exemplare al cartii respective creste
-  void imprumuta(const std::string& isbn) { active[isbn]++; }
-
-  
-  bool returneaza(const std::string& isbn) 
-  {
-    //cauta isbn-ul in imprumuturile cititorului
-    auto it = active.find(isbn);
-    //daca nu gaseste cartea, opreste operatia
-    if (it==active.end()) return false;
-    //scade nr exemplarelor si elimina inregistrarea daca ajunge la 0
-    if (--it->second == 0) active.erase(it);
-    return true;
-  }
-
-  //supraincarcare operator <<
-  friend std::ostream& operator<<(std::ostream& os, const Cititor& c) 
-  {
-    os << "Cititor{" << c.id << ", " << c.nume << ", active=" << c.active.size() << "}";
-    return os;
-  }
-};
 
 
 
