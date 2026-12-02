@@ -197,6 +197,18 @@ Comanda este aceeași ca la pasul 1 sau 2. Nu merge combinat cu Valgrind.
 ./install_dir/bin/oop_main
 ./install_dir/bin/oop_test
 ```
+## Căutarea cărților după titlu
+
+Programul acceptă un fragment de titlu ca argument și afișează cărțile găsite.
+Căutarea diferențiază literele mari de cele mici.
+
+Exemplu pentru Windows PowerShell, rulat din rădăcina proiectului:
+
+```powershell
+.\build\oop_main.exe "Amintiri"
+```
+
+Textele care conțin spații trebuie puse între ghilimele.
 
 ## License
 

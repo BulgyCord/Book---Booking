@@ -14,7 +14,7 @@
 
 
 // ====================== MAIN ======================
-int main() {
+int main(int argc, char* argv[]) {
     // Citirea autorilor si editurilor din fisierele JSON
     std::vector<Autor> autori;
     std::vector<Editura> edituri;
@@ -80,7 +80,7 @@ int main() {
 
     Autor a1 = autori.front();
     Editura e1 = edituri.front();
-    Carte c1{"Luceafarul","978-1",a1,e1,1883,"poezie",3};
+    Carte c1 = carti.front();
     Cititor ct1 = cititori.front();
 
     Biblioteca b;
@@ -96,6 +96,18 @@ int main() {
         b.inscrieCititor(cititor);
     }
 
+    // Daca se furnizeaza un argument in linia de comanda, cauta cartile dupa titlu
+    if (argc > 1)
+    {   // Cauta cartile care contin fragmentul de titlu specificat in argumentul liniei de comanda
+        const auto rezultate = b.cautaDupaTitlu(argv[1]);
+        // Afiseaza numarul de carti gasite si detaliile acestora
+        std::cout << "Carti gasite: " << rezultate.size() << '\n';
+        // Afiseaza detaliile fiecarei carti gasite
+        for (const auto& carte : rezultate)
+        {
+            std::cout << carte << '\n';
+        }
+    }
     std::cout << a1 << "\n" << e1 << "\n" << c1 << "\n" << ct1 << "\n" << b << "\n";
 
     std::cout << (b.imprumutaCarte(100,"978-1") ? "Imprumut reusit" : "Esuat") << "\n";

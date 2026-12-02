@@ -9,6 +9,10 @@
 #include <stdexcept>
 
 #include "Example.h"      // the library under test; include/ comes from oop
+#include "Autor.h"
+#include "Editura.h"
+#include "Carte.h"
+#include "Biblioteca.h"
 
 static_assert(Example::limit > 0, "the invariant below assumes a positive limit");
 
@@ -48,6 +52,31 @@ int main() {
         threw = true;
     }
     assert(threw && "the constructor must not hand out a broken object either");
+
+
+    // Pregatim datele pentru test.
+    Autor a1{"Mihai Eminescu", 1850};
+    Autor a2{"Ion Creanga", 1837};
+    Editura e1{"Junimea", "Iasi"};
+
+    Carte c1{"Luceafarul", "978-1", a1, e1, 1883, "poezie", 3};
+    Carte c2{"Amintiri din copilarie", "978-2", a2, e1, 1881, "proza", 5};
+
+    Biblioteca b;
+    b.adaugaCarte(c1);
+    b.adaugaCarte(c2);
+
+    // Verificam ca gasim cartea potrivita.
+    const auto rezultate = b.cautaDupaTitlu("Amintiri");
+
+    assert(rezultate.size() == 1);
+    assert(rezultate.front().getISBN() == "978-2");
+
+    // Un titlu inexistent nu produce rezultate.
+    assert(b.cautaDupaTitlu("Titlu inexistent").empty());
+
+    // O cautare goala returneaza toate cartile.
+    assert(b.cautaDupaTitlu("").size() == 2);
 
     return 0;
 }

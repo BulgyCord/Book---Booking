@@ -33,6 +33,7 @@ Carte& Carte::operator=(const Carte& other)
 //getteri definiti in fisierul cpp
   const std::string& Carte::getISBN() const { return isbn; }
   const std::string& Carte::getGen() const { return gen; }
+  const std::string& Carte::getTitlu() const { return titlu; }
 
 //functii definiti in fisierul cpp
   int Carte::disponibile() const { return exemplareTotal - exemplareImprumutate; }

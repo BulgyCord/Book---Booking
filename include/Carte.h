@@ -33,6 +33,7 @@ public:
   //gettteri
   const std::string& getISBN() const;
   const std::string& getGen() const;
+  const std::string& getTitlu() const;
 
   //functii
   int disponibile() const;

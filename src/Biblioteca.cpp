@@ -8,6 +8,19 @@ void Biblioteca::adaugaCarte(const Carte& c)
   { 
     cititori.emplace(c.getId(), c); 
   }
+  //functia de cautare dupa titlu
+  std::vector<Carte> Biblioteca::cautaDupaTitlu(const std::string& fragment) const {
+    std::vector<Carte> rezultate;
+    //parcurg toate cartile si caut dupa titlu
+    for (const auto& [isbn, carte] : carti) 
+    { //daca fragmentul se gaseste in titlu atunci adaug cartea in vectorul rezultate
+      if (carte.getTitlu().find(fragment) != std::string::npos) 
+      {
+        rezultate.push_back(carte);
+      }
+    }
+    return rezultate;
+  }
 //functia de imprumutare
   bool Biblioteca::imprumutaCarte(int idCititor, const std::string& isbn) {
     auto itC = cititori.find(idCititor);
