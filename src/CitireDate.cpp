@@ -61,6 +61,8 @@ std::vector<Autor> CitesteAutori(const std::string& caleFisier)
     return autori;
 }
 
+
+// Citeste edituri dintr-un fisier JSON
 std::vector<Editura> CitesteEdituri(const std::string& caleFisier)
 {
     std::vector<Editura> edituri;
@@ -88,4 +90,44 @@ std::vector<Editura> CitesteEdituri(const std::string& caleFisier)
         edituri.emplace_back(nume, oras);
     }
     return edituri;
+}
+
+std::vector<Cititor> CitesteCititori(const std::string& caleFisier)
+{
+    std::vector<Cititor> cititori;
+
+    nlohmann::json date = CitesteListaJSON(caleFisier);
+    
+    // Itereaza prin fiecare cititor din array
+    for (const auto& cititorJson : date) {
+
+        // Verifica daca campurile necesare exista si sunt de tipul corect
+        if (!cititorJson.contains("id") || !cititorJson.contains("nume")) 
+        {
+            throw std::runtime_error("Format JSON invalid: lipsesc campuri pentru cititor");
+        }
+        // Verifica tipurile de date ale campurilor
+        if (!cititorJson["id"].is_number_integer() || !cititorJson["nume"].is_string()) 
+        {
+            throw std::runtime_error("Format JSON invalid: tipuri de date incorecte pentru cititor");
+        }
+
+        // Creeaza un obiect Cititor si il adauga in vector
+        int id = cititorJson["id"];
+        std::string nume = cititorJson["nume"];
+        if(cititorJson.contains("limita")) 
+        {
+            if (!cititorJson["limita"].is_number_integer()) 
+            {
+                throw std::runtime_error("Format JSON invalid: tip de date incorect pentru limita cititorului");
+            }
+            int limita = cititorJson["limita"];
+            cititori.emplace_back(id, nume, limita);
+        } 
+        else 
+        {
+            cititori.emplace_back(id, nume);
+        }
+    }
+    return cititori;
 }

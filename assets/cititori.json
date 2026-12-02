@@ -1,0 +1,12 @@
+[
+  {
+    "id": 100,
+    "nume": "Ana Pop",
+    "limita": 2
+  },
+  {
+    "id": 101,
+    "nume": "Ion Ionescu",
+    "limita": 5
+  }
+]
