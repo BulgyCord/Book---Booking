@@ -1,8 +1,17 @@
 #include "Cititor.h"
 #include <utility>
+#include <stdexcept>
 
 //constructor definit in fisierul cpp
-Cititor::Cititor(int id_, std::string nume_, int limita_) : id(id_), nume(std::move(nume_)), limita(limita_) {}
+Cititor::Cititor(int id_, std::string nume_, int limita_) : id(id_), nume(std::move(nume_)), limita(limita_) 
+{
+      if (limita_ < 0)
+      {
+        throw std::invalid_argument(
+            "Limita de imprumut nu poate fi negativa."
+        );
+      }
+}
 
 //getter definit in fisierul cpp
 int Cititor::getId() const { return id; }

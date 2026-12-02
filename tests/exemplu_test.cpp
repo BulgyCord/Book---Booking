@@ -11,6 +11,7 @@
 #include "Example.h"      // the library under test; include/ comes from oop
 #include "Autor.h"
 #include "Editura.h"
+#include "Cititor.h"
 #include "Carte.h"
 #include "Biblioteca.h"
 
@@ -78,5 +79,50 @@ int main() {
     // O cautare goala returneaza toate cartile.
     assert(b.cautaDupaTitlu("").size() == 2);
 
+    // O carte fara exemplare exista, dar nu poate fi imprumutata.
+    Carte faraExemplare{
+        "Carte de test", "test-0", a1, e1, 2000, "test", 0
+    };
+
+    assert(faraExemplare.disponibile() == 0);
+    assert(!faraExemplare.imprumuta());
+    assert(faraExemplare.disponibile() == 0);
+
+    // Un cititor cu limita zero nu poate imprumuta.
+    Cititor limitaZero{102, "Cititor de test", 0};
+
+    assert(!limitaZero.poateImprumuta());
+
+    // Constructorul refuza un numar negativ de exemplare.
+    threw = false;
+
+    try
+    {
+        Carte invalida{
+            "Carte de test", "test-negativ", a1, e1, 2000, "test", -1
+        };
+        (void)invalida;
+    }
+    catch (const std::invalid_argument&)
+    {
+        threw = true;
+    }
+
+    assert(threw && "Constructorul trebuie sa refuze exemplarele negative");
+
+    // Constructorul refuza o limita negativa.
+    threw = false;
+
+    try
+    {
+        Cititor invalid{103, "Cititor de test", -1};
+        (void)invalid;
+    }
+    catch (const std::invalid_argument&)
+    {
+        threw = true;
+    }
+
+    assert(threw && "Constructorul trebuie sa refuze limita negativa");
     return 0;
 }
