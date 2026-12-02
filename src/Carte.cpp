@@ -1,12 +1,19 @@
 #include "Carte.h"
 #include <algorithm>
 #include <utility>
+#include <stdexcept>
 
 //constructorul este definit in fisierul cpp; move - mutam datele in loc sa le copiem;
 Carte::Carte(std::string titlu_, std::string isbn_, Autor autor_, Editura editura_,int anPublicare_, std::string gen_, int exemplareTotal_)
     : titlu(std::move(titlu_)), isbn(std::move(isbn_)), autor(std::move(autor_)),
       editura(std::move(editura_)), anPublicare(anPublicare_), gen(std::move(gen_)),
-      exemplareTotal(std::max(1, exemplareTotal_)) {}
+      exemplareTotal(exemplareTotal_) 
+      {
+        if (exemplareTotal_ < 0) 
+        {
+            throw std::invalid_argument("Numarul total de exemplare nu poate fi negativ.");
+        }
+      }
 
 //constructor de copiere definit in fisierul cpp
 Carte::Carte(const Carte& other)

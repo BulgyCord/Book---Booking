@@ -14,7 +14,7 @@
 
 
 // ====================== MAIN ======================
-int main(int argc, char* argv[]) {
+int main(int argc, char* const argv[]) {
     // Citirea autorilor si editurilor din fisierele JSON
     std::vector<Autor> autori;
     std::vector<Editura> edituri;
