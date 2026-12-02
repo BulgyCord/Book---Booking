@@ -85,7 +85,8 @@ int main() {
     };
 
     assert(faraExemplare.disponibile() == 0);
-    assert(!faraExemplare.imprumuta());
+    const bool imprumutReusit = faraExemplare.imprumuta();
+    assert(!imprumutReusit);
     assert(faraExemplare.disponibile() == 0);
 
     // Un cititor cu limita zero nu poate imprumuta.
